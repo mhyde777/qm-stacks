@@ -30,6 +30,12 @@ under **Manage Modules**.
 This module works closely with Quartermaster's internals, so a Quartermaster update can break it. If
 that happens, open an issue.
 
+## Feedback
+
+Ideas and bugs are welcome: [open an issue](https://github.com/mhyde777/qm-stacks/issues/new/choose) and pick
+**Feature request** or **Bug report**. This module doesn't take code contributions, so please don't
+open pull requests.
+
 ## License
 
 MIT

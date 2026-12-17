@@ -1,0 +1,28 @@
+name: Bug report
+description: Something isn't working the way it should.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: console
+    attributes:
+      label: Console errors
+      description: Press F12, open the Console tab, and paste any red errors (especially ones mentioning qm-stacks).
+      render: text
+  - type: textarea
+    id: versions
+    attributes:
+      label: Versions
+      description: Found under Setup → Add-on Modules and Game Systems.
+      value: |
+        - Foundry version:
+        - Module version:
+        - Quartermaster version:
+    validations:
+      required: true
