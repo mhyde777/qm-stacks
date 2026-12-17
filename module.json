@@ -1,0 +1,38 @@
+{
+  "id": "qm-stacks",
+  "title": "Quartermaster Stacks",
+  "description": "Add-on for Quartermaster: asks how many to move when a stack goes into or out of the Shared Party Inventory, merges matching consumables and loot into one stack, and lets players add custom Loot or Consumable items. Everything is written to Quartermaster's transaction log.",
+  "version": "0.2.0",
+  "authors": [
+    {
+      "name": "mhyde777",
+      "url": "https://github.com/mhyde777"
+    }
+  ],
+  "url": "https://github.com/mhyde777/qm-stacks",
+  "manifest": "https://github.com/mhyde777/qm-stacks/releases/latest/download/module.json",
+  "download": "https://github.com/mhyde777/qm-stacks/releases/download/v0.2.0/module.zip",
+  "license": "LICENSE",
+  "readme": "README.md",
+  "bugs": "https://github.com/mhyde777/qm-stacks/issues",
+  "compatibility": {
+    "minimum": "13",
+    "verified": "14"
+  },
+  "relationships": {
+    "requires": [
+      {
+        "id": "quartermaster",
+        "type": "module",
+        "manifest": "https://github.com/Lipton1010/quartermaster/releases/latest/download/module.json",
+        "compatibility": {
+          "minimum": "0.1.16",
+          "verified": "0.1.16"
+        }
+      }
+    ]
+  },
+  "esmodules": [
+    "scripts/main.js"
+  ]
+}

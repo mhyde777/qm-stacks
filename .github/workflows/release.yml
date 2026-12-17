@@ -1,0 +1,29 @@
+# Push a tag like v1.2.3 (matching "version" in module.json) to publish a release.
+# The release gets module.json (with "download" pointing at this release) and module.zip.
+name: Release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check tag matches module.json version
+        run: |
+          VERSION=$(jq -r .version module.json)
+          if [ "v$VERSION" != "$GITHUB_REF_NAME" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match module.json version $VERSION"; exit 1
+          fi
+      - name: Point download at this release
+        run: |
+          URL="https://github.com/$GITHUB_REPOSITORY/releases/download/$GITHUB_REF_NAME/module.zip"
+          jq --arg url "$URL" '.download = $url' module.json > module.tmp && mv module.tmp module.json
+      - name: Build module.zip
+        run: zip -r module.zip . -x ".git/*" ".github/*" ".gitignore"
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" module.json module.zip --title "$GITHUB_REF_NAME" --generate-notes
